@@ -7,6 +7,9 @@ import android.os.Environment
 import android.os.StatFs
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.core.graphics.drawable.toBitmap
@@ -28,6 +31,10 @@ class Store(ctx: Context) {
     var seeded: Boolean
         get() = p.getBoolean("seeded", false)
         set(v) { p.edit().putBoolean("seeded", v).apply() }
+
+    var look by mutableStateOf(p.getBoolean("look", false))
+        private set
+    fun toggleLook() { look = !look; p.edit().putBoolean("look", look).apply() }
 
     init {
         val j = runCatching { JSONObject(p.getString("d", "{}")!!) }.getOrDefault(JSONObject())
